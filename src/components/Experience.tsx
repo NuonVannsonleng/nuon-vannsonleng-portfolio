@@ -1,6 +1,5 @@
 import type { TimelineEntry } from '../types';
 import { Section } from './Section';
-import { TechIcon } from './TechIcon';
 import './Experience.css';
 
 interface ExperienceProps {
@@ -34,16 +33,6 @@ export function Experience({ entries }: ExperienceProps) {
                     ))}
                   </ul>
                 </>
-              )}
-              {entry.tools && entry.tools.length > 0 && (
-                <ul className="timeline-tools" role="list" aria-label="Tools used">
-                  {entry.tools.map((tool) => (
-                    <li key={tool}>
-                      <TechIcon name={tool} size={13} />
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
               )}
             </article>
           </li>

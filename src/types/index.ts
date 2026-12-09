@@ -59,8 +59,6 @@ export interface TimelineEntry {
   description: string;
   /** Optional "Key work" list: a short bold label, then one line */
   highlights?: { label: string; text: string }[];
-  /** Optional tool chips (names match TechIcon, unknown names get a dot) */
-  tools?: string[];
 }
 
 /** Which filter a project sits under in the Projects tab */

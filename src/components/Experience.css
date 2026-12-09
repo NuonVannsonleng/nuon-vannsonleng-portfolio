@@ -117,7 +117,7 @@
   font-size: 0.95rem;
 }
 
-/* ---- Optional "Key work" list and tool chips ---- */
+/* ---- Optional "Key work" list ---- */
 .timeline-subhead {
   margin: 1.1rem 0 0.6rem;
   font-family: var(--font-display);
@@ -160,30 +160,6 @@
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-primary);
-}
-
-.timeline-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1.1rem;
-}
-
-.timeline-item-left .timeline-tools {
-  justify-content: flex-end;
-}
-
-.timeline-tools li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 3px 10px;
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  background: linear-gradient(100deg, rgba(var(--tint), 0.12), rgba(47, 102, 144, 0.12));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-pill);
 }
 
 @media (max-width: 768px) {
