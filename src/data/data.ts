@@ -314,10 +314,10 @@ export const projects: Project[] = [
   },
   {
     category: 'design',
-    format: 'Fold-out brochure · EN / FR',
+    format: 'Fold-out brochure · EN / FR / KO',
     title: '7 Tips for Travellers — Passport Brochure',
     description:
-      'A passport-sized fold-out for ChildSafe Movement with seven ways travellers can protect children, plus hotline numbers for the region. Shown in the global English edition and two French editions.',
+      'A passport-sized fold-out for ChildSafe Movement with seven ways travellers can protect children, plus hotline numbers for the region. Shown in the global English edition, two French editions and a Korean edition.',
     stack: [],
     imageUrl: design('travel-brochure-global-1'),
     thumbUrl: thumb('travel-brochure-global-1'),
@@ -326,6 +326,7 @@ export const projects: Project[] = [
       design('travel-brochure-global-2'),
       ...pages('travel-brochure-fr-v3', 1, 2),
       ...pages('travel-brochure-fr-335', 1, 2),
+      ...pages('travel-brochure-ko', 1, 2),
     ],
   },
   {
