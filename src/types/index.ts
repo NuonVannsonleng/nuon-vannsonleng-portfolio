@@ -26,7 +26,8 @@ export type IconName =
   | 'globe'
   | 'smartphone'
   | 'image'
-  | 'download';
+  | 'download'
+  | 'pen-tool';
 
 /** What the user picked in the theme switch — 'system' follows the OS */
 export type ThemeMode = 'light' | 'dark' | 'system';
@@ -56,16 +57,21 @@ export interface TimelineEntry {
   title: string;
   organization: string;
   description: string;
+  /** Optional "Key work" list: a short bold label, then one line */
+  highlights?: { label: string; text: string }[];
+  /** Optional tool chips (names match TechIcon, unknown names get a dot) */
+  tools?: string[];
 }
 
 /** Which filter a project sits under in the Projects tab */
-export type ProjectCategory = 'web' | 'app' | 'poster';
+export type ProjectCategory = 'design' | 'web' | 'app';
 
 export interface Project {
   /**
    * 'web'    → landscape browser screenshot, Live Demo + GitHub buttons
    * 'app'    → portrait phone screenshot shown inside a phone frame
-   * 'poster' → gallery tile that opens full size; `stack` lists the design tools
+   * 'design' → masonry tile shown at its own shape; opens full size, and
+   *            `gallery` adds further pages or variants
    */
   category: ProjectCategory;
   title: string;
@@ -76,6 +82,12 @@ export interface Project {
   /** Omit to render the built-in placeholder preview */
   imageUrl?: string;
   imageAlt?: string;
+  /** Designs only: smaller copy of the cover for the grid (falls back to imageUrl) */
+  thumbUrl?: string;
+  /** Designs only: further pages or variants, shown after the cover in the viewer */
+  gallery?: string[];
+  /** Designs only: small label above the title, e.g. 'Brochure · Print' */
+  format?: string;
   demoUrl?: string;
   /** Apps only: APK, Play Store or App Store link */
   downloadUrl?: string;

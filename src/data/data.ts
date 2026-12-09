@@ -113,15 +113,87 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Backend',
-    skills: [{ name: 'Node.js' }, { name: 'Python' }, { name: 'SQL' }],
+    skills: [
+      { name: 'Node.js' },
+      { name: 'Python' },
+      { name: 'Laravel' },
+      { name: 'SQL' },
+      { name: 'PostgreSQL' },
+    ],
+  },
+  {
+    title: 'Mobile',
+    skills: [{ name: 'Flutter' }, { name: 'Kotlin' }],
   },
   {
     title: 'Tools',
     skills: [{ name: 'Git' }, { name: 'GitHub' }, { name: 'Figma' }, { name: 'Vite' }],
   },
+  {
+    title: 'Design',
+    skills: [
+      { name: 'Photoshop' },
+      { name: 'Illustrator' },
+      { name: 'InDesign' },
+      { name: 'Premiere Pro' },
+      { name: 'After Effects' },
+      { name: 'CapCut' },
+    ],
+  },
 ];
 
 export const timelineEntries: TimelineEntry[] = [
+  {
+    period: 'Sep 2026 — Present',
+    title: 'Graphic Design Intern, Communications Team',
+    organization: 'Friends International · Phnom Penh',
+    description:
+      'I work on the Comms and Design team at Friends International, a non-profit that supports children, young people and their families across Southeast Asia. I make print, digital and web materials for its programs, including ChildSafe Movement, Futures (F3) and Friends the Restaurant. Much of the work is localization: adapting designs into Khmer, Lao, Korean, French, Chinese and Bahasa Indonesia.',
+    highlights: [
+      {
+        label: 'Brand & logo',
+        text: 'Made a Khmer version of the UNLIMITED logo (គ្មានដែនកំណត់) in a pixel style that matches the English original.',
+      },
+      {
+        label: 'Print & events',
+        text: 'Designed Futures event backdrops, table banners and a booth tablecloth for Laos, with a 3D setup guide, plus a Khmer "Small Stickers Big Futures" sticker and lightbox.',
+      },
+      {
+        label: 'Localized campaigns',
+        text: 'Made Korean and French versions of the ChildSafe "7 Tips for Travelers" passport brochure and a Chinese A3 awareness poster.',
+      },
+      {
+        label: 'Menu design',
+        text: 'Built a French edition of the Friends the Restaurant newspaper menu in Illustrator.',
+      },
+      {
+        label: 'Templates & rebrands',
+        text: 'Rebranded PowerPoint, Google Slides and Word templates for Futures/F3, including a redesigned report template with a cover page.',
+      },
+      {
+        label: 'Web',
+        text: 'Manage the ChildSafe Movement WordPress site (thinkchildsafe.org) with Divi, and built translated pages in Bahasa Indonesia and Lao plus a Korean online brochure linked from its QR code.',
+      },
+      {
+        label: 'Learning content',
+        text: 'Designed illustrated English lessons, starting with barbers, for Futures trainees across partner countries.',
+      },
+    ],
+    tools: [
+      'Illustrator',
+      'Photoshop',
+      'InDesign',
+      'Premiere Pro',
+      'After Effects',
+      'Acrobat',
+      'CapCut',
+      'Canva',
+      'WordPress',
+      'PowerPoint',
+      'Google Slides',
+      'Word',
+    ],
+  },
   {
     period: '2025 — Present',
     title: 'Bachelor of Information Technology Engineering',
@@ -158,7 +230,7 @@ export const timelineEntries: TimelineEntry[] = [
  * A card without an imageUrl falls back to a "Preview coming soon"
  * placeholder.
  *
- * `category` decides which filter (Web / App / Poster) a project appears
+ * `category` decides which filter (Design / Web / App) a project appears
  * under. A filter with nothing in it shows a "coming soon" panel.
  *
  * Adding a mobile app — use a portrait phone screenshot (about 9:19):
@@ -172,17 +244,165 @@ export const timelineEntries: TimelineEntry[] = [
  *     repoUrl: 'https://github.com/NuonVannsonleng/…',
  *   },
  *
- * Adding a poster — any portrait image; the tile shows it at 4:5 and a
- * click opens the full image:
+ * Adding a design — export the artwork as an image (WebP or JPG) into
+ * `public/design/`, plus a smaller copy (~720px wide) in
+ * `public/design/thumbs/` for the grid. Any shape works: the gallery is a
+ * masonry layout, so each piece keeps its own proportions.
  *   {
- *     category: 'poster',
+ *     category: 'design',
+ *     format: 'Poster · A3',               // small label above the title
  *     title: 'Poster Name',
  *     description: 'One or two lines about the brief or idea.',
- *     stack: ['Photoshop', 'Illustrator'],
- *     imageUrl: '/poster-name.jpg',
+ *     stack: ['Photoshop', 'Illustrator'], // tools; leave [] to hide
+ *     imageUrl: design('poster-name'),
+ *     thumbUrl: thumb('poster-name'),
+ *     gallery: [design('poster-name-back')], // more pages/variants (optional)
  *   },
  */
+/** Paths for files in `public/design/` and its `thumbs/` folder */
+const design = (name: string) => `/design/${name}.webp`;
+const thumb = (name: string) => `/design/thumbs/${name}.webp`;
+/** 'staff-uniform', 2, 11 → pages 2 to 11 of a multi-page PDF export */
+const pages = (name: string, from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => design(`${name}-${from + i}`));
+
 export const projects: Project[] = [
+  /* ---------- Design ---------- */
+  {
+    category: 'design',
+    format: 'Social media',
+    title: 'RUPP UICC — Social Posts',
+    description:
+      "A royal birthday tribute and a promotional banner for RUPP's University–Industry Cooperation Center, both in the centre's blue-and-gold palette.",
+    stack: [],
+    imageUrl: design('uicc-poster'),
+    thumbUrl: thumb('uicc-poster'),
+    imageAlt: 'Blue square tribute post with traditional Khmer ornament',
+    gallery: [design('uicc-banner')],
+  },
+  {
+    category: 'design',
+    format: 'Banner · 150 × 100 cm',
+    title: 'School Supplies Ceremony',
+    description:
+      'A large-format banner for a school-supplies handover to students in need for the 2026–2027 school year, with organiser and sponsor logos set along the base.',
+    stack: [],
+    imageUrl: design('banner-150x100'),
+    thumbUrl: thumb('banner-150x100'),
+    imageAlt: 'Blue ceremony banner with flags, portraits and sponsor logos',
+  },
+  {
+    category: 'design',
+    format: 'Event backdrop · 16:9',
+    title: 'Khmer Wedding — UNESCO Celebration',
+    description:
+      "Stage visuals for RUPP's celebration of the Khmer wedding's listing as UNESCO Intangible Cultural Heritage: a hero backdrop of couples in traditional dress, and a formal congratulations screen in red and in blue.",
+    stack: [],
+    imageUrl: design('khmer-wedding-backdrop'),
+    thumbUrl: thumb('khmer-wedding-backdrop'),
+    imageAlt: 'Khmer wedding celebration backdrop with couples in traditional dress',
+    gallery: [design('khmer-wedding-congrats'), design('khmer-wedding-congrats-blue')],
+  },
+  {
+    category: 'design',
+    format: 'Labels · 90 × 90 mm',
+    title: 'Small Stickers, Big Futures',
+    description:
+      'Three square labels for a sticker range — Dreams, Khmer Creativity and Classic Kampuchea — each built around bold, layered Khmer lettering in its own colour scheme.',
+    stack: [],
+    imageUrl: design('sticker-labels-1'),
+    thumbUrl: thumb('sticker-labels-1'),
+    imageAlt: 'Blue square sticker label with layered Khmer lettering',
+    gallery: pages('sticker-labels', 2, 3),
+  },
+  {
+    category: 'design',
+    format: 'Poster · A3 · Chinese',
+    title: 'Children Are Not Tourist Attractions',
+    description:
+      "Tip 1 of ChildSafe's 7 Tips for Travellers, adapted for Chinese-speaking visitors. A friendly mascot and a clear no-photos prompt carry the message before the copy does.",
+    stack: [],
+    imageUrl: design('travel-tip-poster-zh'),
+    thumbUrl: thumb('travel-tip-poster-zh'),
+    imageAlt: 'Yellow poster with a mascot and a no-photography sign, in Chinese',
+  },
+  {
+    category: 'design',
+    format: 'Fold-out brochure · EN / FR',
+    title: '7 Tips for Travellers — Passport Brochure',
+    description:
+      'A passport-sized fold-out for ChildSafe Movement with seven ways travellers can protect children, plus hotline numbers for the region. Shown in the global English edition and two French editions.',
+    stack: [],
+    imageUrl: design('travel-brochure-global-1'),
+    thumbUrl: thumb('travel-brochure-global-1'),
+    imageAlt: 'Outside spread of the 7 Tips for Travellers brochure',
+    gallery: [
+      design('travel-brochure-global-2'),
+      ...pages('travel-brochure-fr-v3', 1, 2),
+      ...pages('travel-brochure-fr-335', 1, 2),
+    ],
+  },
+  {
+    category: 'design',
+    format: 'Menu · A3 · EN / FR',
+    title: 'Friends the Restaurant — Newspaper Menu',
+    description:
+      "A menu set as a broadsheet newspaper — masthead, headlines and columns of dishes — telling the restaurant's training story alongside the food. Produced in English and French.",
+    stack: [],
+    imageUrl: design('newspaper-menu-1'),
+    thumbUrl: thumb('newspaper-menu-1'),
+    imageAlt: 'Front of the Friends Daily newspaper-style menu',
+    gallery: pages('newspaper-menu', 2, 4),
+  },
+  {
+    category: 'design',
+    format: 'ID card · 56 × 86 mm',
+    title: 'Visitor Pass',
+    description:
+      'Lanyard passes with the visit rules printed on the back, in two editions: Friends International and its Myanmar programme.',
+    stack: [],
+    imageUrl: design('visitor-pass-1'),
+    thumbUrl: thumb('visitor-pass-1'),
+    imageAlt: 'Blue Friends International visitor pass',
+    gallery: pages('visitor-pass', 2, 4),
+  },
+  {
+    category: 'design',
+    format: 'Infographic · Lao',
+    title: 'ChildSafe Agent — Protecting Children',
+    description:
+      'A tall, scroll-friendly infographic on recognising and reporting abuse and violence against children, ending on the hotline number.',
+    stack: [],
+    imageUrl: design('child-protection-infographic'),
+    thumbUrl: thumb('child-protection-infographic'),
+    imageAlt: 'Tall blue ChildSafe Agent infographic with a red hotline bar',
+  },
+  {
+    category: 'design',
+    format: 'Apparel · Print guide',
+    title: '3PC Staff Uniform',
+    description:
+      'An 11-page print guide for a navy staff polo: front and back mock-ups with logo positions measured in centimetres, and every artwork set up separately for the printer.',
+    stack: [],
+    imageUrl: design('staff-uniform-3'),
+    thumbUrl: thumb('staff-uniform-3'),
+    imageAlt: 'Navy polo shirt mock-ups with measured logo placements',
+    gallery: [design('staff-uniform-1'), design('staff-uniform-2'), ...pages('staff-uniform', 4, 11)],
+  },
+  {
+    category: 'design',
+    format: 'Event backdrop · Table banner',
+    title: 'Futures — Event Backdrop',
+    description:
+      'A photo-led stage backdrop for a youth programme, with matching table banners in teal and grey.',
+    stack: [],
+    imageUrl: design('myanmar-backdrop'),
+    thumbUrl: thumb('myanmar-backdrop'),
+    imageAlt: 'Teal event backdrop with a group of young people',
+    gallery: [design('myanmar-table-banner'), design('myanmar-table-banner-grey')],
+  },
+
+  /* ---------- Web ---------- */
   {
     category: 'web',
     title: 'Meh Rean — Study-Sharing Community',

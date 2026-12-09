@@ -340,77 +340,115 @@
 }
 
 /* ========================================
-   Poster gallery
+   Design gallery — masonry, so banners, posters and tall
+   infographics each keep their own shape
    ======================================== */
-.poster-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.75rem;
+/* Columns are filled left → right by DesignGrid; the 280px minimum and
+   1.5rem (24px) gap are mirrored in Projects.tsx */
+.design-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
-.poster-card {
+.design-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.design-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 0.85rem;
+  width: 100%;
+  padding: 0.75rem;
   transition:
     transform 0.2s ease-out,
     border-color var(--transition-base),
     box-shadow var(--transition-base);
 }
 
-.poster-card.tilt {
+.design-card.tilt {
   transform: perspective(2000px) rotateX(calc(var(--rx, 0deg) * 0.4)) rotateY(var(--ry, 0deg));
 }
 
-.poster-card:hover {
+.design-card:hover {
   border-color: var(--glass-border-hover);
   box-shadow:
     0 18px 44px rgba(var(--ink), 0.16),
     0 0 30px var(--glow-indigo);
 }
 
-.poster-frame {
+.design-frame {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
   padding: 0;
   overflow: hidden;
   background: var(--placeholder-grad);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   cursor: zoom-in;
-  transform: translateZ(24px);
+  transform: translateZ(20px);
 }
 
-.poster-frame:disabled {
+.design-frame:disabled {
   cursor: default;
 }
 
-.poster-frame img {
+.design-frame img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  /* A very tall piece is trimmed in the grid; the viewer shows all of it */
+  max-height: 34rem;
   object-fit: cover;
+  object-position: top;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
+.design-frame-empty {
+  aspect-ratio: 4 / 5;
+}
+
 /* Darkens the bottom so the cue stays readable on any artwork */
-.poster-frame::after {
+.design-frame::after {
   content: '';
   position: absolute;
-  inset: 45% 0 0;
+  inset: 40% 0 0;
   background: linear-gradient(180deg, transparent, rgba(6, 18, 31, 0.55));
   opacity: 0;
   transition: opacity var(--transition-base);
   pointer-events: none;
 }
 
-.poster-cue {
+.design-count {
+  position: absolute;
+  z-index: 1;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 3px 9px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(6, 18, 31, 0.62);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.design-cue {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: 0.9rem;
+  bottom: 0.8rem;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -432,42 +470,50 @@
     transform var(--transition-base);
 }
 
-.poster-card:hover .poster-frame:not(:disabled) img,
-.poster-frame:focus-visible img {
-  transform: scale(1.05);
+.design-card:hover .design-frame:not(:disabled) img,
+.design-frame:focus-visible img {
+  transform: scale(1.04);
 }
 
-.poster-card:hover .poster-frame::after,
-.poster-frame:focus-visible::after,
-.poster-card:hover .poster-cue,
-.poster-frame:focus-visible .poster-cue {
+.design-card:hover .design-frame::after,
+.design-frame:focus-visible::after,
+.design-card:hover .design-cue,
+.design-frame:focus-visible .design-cue {
   opacity: 1;
 }
 
-.poster-card:hover .poster-cue,
-.poster-frame:focus-visible .poster-cue {
+.design-card:hover .design-cue,
+.design-frame:focus-visible .design-cue {
   transform: translate(-50%, 0);
 }
 
-.poster-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1rem 0.35rem 0.3rem;
+.design-body {
+  padding: 0.9rem 0.35rem 0.25rem;
 }
 
-.poster-body h3 {
-  font-size: 1.05rem;
+.design-format {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.design-body h3 {
+  font-size: 1.02rem;
   margin-bottom: 0.35rem;
 }
 
-.poster-description {
-  font-size: 0.88rem;
-  margin-bottom: 0.9rem;
+.design-description {
+  font-size: 0.86rem;
+  margin-bottom: 0;
 }
 
-.project-stack.poster-tools {
-  margin-bottom: 0;
+.project-stack.design-tools {
+  margin: 0.8rem 0 0;
 }
 
 /* ========================================
@@ -562,13 +608,13 @@
   border-radius: 16px;
 }
 
-.is-poster .project-empty-ghosts span {
+.is-design .project-empty-ghosts span {
   width: 80px;
   height: 100px;
   border-radius: 8px;
 }
 
-.is-poster .project-empty-ghosts span:nth-child(2) {
+.is-design .project-empty-ghosts span:nth-child(2) {
   width: 100px;
   height: 125px;
 }
@@ -614,25 +660,20 @@
     animation: none;
   }
 
-  .poster-card.tilt {
+  .design-card.tilt {
     transform: none;
   }
 
   .phone-frame,
-  .poster-frame img,
-  .poster-cue {
+  .design-frame img,
+  .design-cue {
     transition: none;
   }
 }
 
-/* App and poster sets are usually small: keep cards a steady width and
+/* App sets are usually small: keep cards a steady width and
    centre them, rather than stretching two cards across the whole row */
 .project-grid.is-app-grid {
   grid-template-columns: repeat(auto-fill, minmax(280px, 360px));
-  justify-content: center;
-}
-
-.poster-grid {
-  grid-template-columns: repeat(auto-fill, minmax(230px, 290px));
   justify-content: center;
 }

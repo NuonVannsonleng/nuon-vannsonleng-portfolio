@@ -1,9 +1,13 @@
 import type { IconType } from 'react-icons';
 import {
+  TbBrandAdobeAfterEffect,
   TbBrandAdobeIllustrator,
   TbBrandAdobeIndesign,
   TbBrandAdobePhotoshop,
   TbBrandAdobePremiere,
+  TbFileTypeDocx,
+  TbFileTypePdf,
+  TbFileTypePpt,
 } from 'react-icons/tb';
 import {
   SiAndroid,
@@ -13,11 +17,15 @@ import {
   SiFirebase,
   SiFlutter,
   SiKotlin,
+  SiLaravel,
+  SiPostgresql,
   SiSwift,
   SiExpress,
   SiFfmpeg,
   SiFigma,
   SiFramer,
+  SiGoogleslides,
+  SiWordpress,
   SiGit,
   SiGithub,
   SiHtml5,
@@ -33,6 +41,30 @@ import {
   SiTypescript,
   SiVite,
 } from 'react-icons/si';
+
+/**
+ * CapCut isn't in any react-icons set, so this is a simplified line mark in
+ * the same style as the Tabler Adobe icons. currentColor keeps it visible on
+ * both themes (CapCut's own mark is black and white).
+ */
+const CapCutIcon: IconType = ({ size, color }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="none"
+    stroke={color}
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M4 6h16" />
+    <path d="M4 18h16" />
+    <path d="M5.5 6l13 12" />
+    <path d="M18.5 6l-13 12" />
+  </svg>
+);
 
 interface TechIconDef {
   Icon: IconType;
@@ -53,6 +85,8 @@ const techIcons: Record<string, TechIconDef> = {
   'Node.js': { Icon: SiNodedotjs, color: '#5FA04E' },
   Python: { Icon: SiPython, color: '#3776AB' },
   SQL: { Icon: SiMysql, color: '#4479A1' },
+  Laravel: { Icon: SiLaravel, color: '#FF2D20' },
+  PostgreSQL: { Icon: SiPostgresql, color: '#4169E1' },
   Git: { Icon: SiGit, color: '#F05032' },
   GitHub: { Icon: SiGithub, color: '#161b22' },
   Figma: { Icon: SiFigma, color: '#F24E1E' },
@@ -77,7 +111,16 @@ const techIcons: Record<string, TechIconDef> = {
   Photoshop: { Icon: TbBrandAdobePhotoshop, color: '#31A8FF' },
   Illustrator: { Icon: TbBrandAdobeIllustrator, color: '#FF9A00' },
   InDesign: { Icon: TbBrandAdobeIndesign, color: '#FF3366' },
-  'Premiere Pro': { Icon: TbBrandAdobePremiere, color: '#9999FF' },
+  'Premiere Pro': { Icon: TbBrandAdobePremiere, color: '#EA77FF' },
+  'After Effects': { Icon: TbBrandAdobeAfterEffect, color: '#9999FF' },
+  CapCut: { Icon: CapCutIcon, color: 'currentColor' },
+  Acrobat: { Icon: TbFileTypePdf, color: '#EC1C24' },
+  // Web & office
+  WordPress: { Icon: SiWordpress, color: '#21759B' },
+  'Google Slides': { Icon: SiGoogleslides, color: '#FBBC04' },
+  // Microsoft marks aren't in these sets, so these are file-type glyphs
+  PowerPoint: { Icon: TbFileTypePpt, color: '#C43E1C' },
+  Word: { Icon: TbFileTypeDocx, color: '#2B579A' },
 };
 
 /** 'Next.js 15' and 'Tailwind CSS 4' should find their unversioned entry */
