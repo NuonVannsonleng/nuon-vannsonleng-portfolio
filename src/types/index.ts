@@ -22,7 +22,11 @@ export type IconName =
   | 'expand'
   | 'sun'
   | 'moon'
-  | 'monitor';
+  | 'monitor'
+  | 'globe'
+  | 'smartphone'
+  | 'image'
+  | 'download';
 
 /** What the user picked in the theme switch — 'system' follows the OS */
 export type ThemeMode = 'light' | 'dark' | 'system';
@@ -54,7 +58,16 @@ export interface TimelineEntry {
   description: string;
 }
 
+/** Which filter a project sits under in the Projects tab */
+export type ProjectCategory = 'web' | 'app' | 'poster';
+
 export interface Project {
+  /**
+   * 'web'    → landscape browser screenshot, Live Demo + GitHub buttons
+   * 'app'    → portrait phone screenshot shown inside a phone frame
+   * 'poster' → gallery tile that opens full size; `stack` lists the design tools
+   */
+  category: ProjectCategory;
   title: string;
   description: string;
   stack: string[];
@@ -64,6 +77,8 @@ export interface Project {
   imageUrl?: string;
   imageAlt?: string;
   demoUrl?: string;
+  /** Apps only: APK, Play Store or App Store link */
+  downloadUrl?: string;
   repoUrl?: string;
   /** Shown instead of the GitHub button when the repo isn't public yet */
   repoNote?: string;

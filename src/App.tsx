@@ -39,7 +39,7 @@ export default function App() {
       icon: 'code' as const,
       value: projects.length,
       label: 'Total Projects',
-      sublabel: 'Web solutions crafted',
+      sublabel: 'Web, apps & design',
     },
     {
       icon: 'award' as const,

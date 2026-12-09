@@ -15,6 +15,8 @@ interface LightboxProps {
   index: number;
   onIndexChange: (index: number) => void;
   onClose: () => void;
+  /** What one slide is, for the prev/next button labels */
+  itemNoun?: string;
 }
 
 /** Kept in step with the closing animation in Lightbox.css */
@@ -25,7 +27,13 @@ const CLOSE_MS = 260;
  * sets `perspective`, which would otherwise become the containing block for
  * anything positioned fixed inside it.
  */
-export function Lightbox({ slides, index, onIndexChange, onClose }: LightboxProps) {
+export function Lightbox({
+  slides,
+  index,
+  onIndexChange,
+  onClose,
+  itemNoun = 'certificate',
+}: LightboxProps) {
   const [closing, setClosing] = useState(false);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -106,7 +114,7 @@ export function Lightbox({ slides, index, onIndexChange, onClose }: LightboxProp
               e.stopPropagation();
               step(-1);
             }}
-            aria-label="Previous certificate"
+            aria-label={`Previous ${itemNoun}`}
           >
             <Icon name="chevron-left" size={20} />
           </button>
@@ -117,7 +125,7 @@ export function Lightbox({ slides, index, onIndexChange, onClose }: LightboxProp
               e.stopPropagation();
               step(1);
             }}
-            aria-label="Next certificate"
+            aria-label={`Next ${itemNoun}`}
           >
             <Icon name="chevron-right" size={20} />
           </button>

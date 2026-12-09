@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Certificate, IconName, Project, SkillCategory } from '../types';
 import { Section } from './Section';
-import { ProjectGrid } from './Projects';
+import { ProjectsPanel } from './Projects';
 import { CertificateGrid } from './Certificates';
 import { TechGrid } from './Skills';
 import { Icon } from './icons';
@@ -84,7 +84,7 @@ export function PortfolioShowcase({ projects, certificates, skillCategories }: P
       <TabBar active={active} onChange={setActive} />
 
       <div key={active} className="showcase-panel" role="tabpanel">
-        {active === 'projects' && <ProjectGrid projects={projects} />}
+        {active === 'projects' && <ProjectsPanel projects={projects} />}
         {active === 'certificates' && <CertificateGrid certificates={certificates} />}
         {active === 'techstack' && <TechGrid categories={skillCategories} />}
       </div>

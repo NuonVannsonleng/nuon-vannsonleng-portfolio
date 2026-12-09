@@ -1,6 +1,19 @@
 import type { IconType } from 'react-icons';
 import {
+  TbBrandAdobeIllustrator,
+  TbBrandAdobeIndesign,
+  TbBrandAdobePhotoshop,
+  TbBrandAdobePremiere,
+} from 'react-icons/tb';
+import {
+  SiAndroid,
   SiCss,
+  SiDart,
+  SiExpo,
+  SiFirebase,
+  SiFlutter,
+  SiKotlin,
+  SiSwift,
   SiExpress,
   SiFfmpeg,
   SiFigma,
@@ -51,6 +64,20 @@ const techIcons: Record<string, TechIconDef> = {
   FFmpeg: { Icon: SiFfmpeg, color: '#66CC33' },
   'Socket.IO': { Icon: SiSocketdotio, color: '#61B0D0' },
   'Framer Motion': { Icon: SiFramer, color: '#BB6BD9' },
+  // Mobile
+  Flutter: { Icon: SiFlutter, color: '#02569B' },
+  Dart: { Icon: SiDart, color: '#0175C2' },
+  Kotlin: { Icon: SiKotlin, color: '#7F52FF' },
+  Swift: { Icon: SiSwift, color: '#F05138' },
+  Android: { Icon: SiAndroid, color: '#3DDC84' },
+  Expo: { Icon: SiExpo, color: 'currentColor' },
+  'React Native': { Icon: SiReact, color: '#61DAFB' },
+  Firebase: { Icon: SiFirebase, color: '#FFCA28' },
+  // Graphic design (Adobe marks aren't in Simple Icons, so these are Tabler)
+  Photoshop: { Icon: TbBrandAdobePhotoshop, color: '#31A8FF' },
+  Illustrator: { Icon: TbBrandAdobeIllustrator, color: '#FF9A00' },
+  InDesign: { Icon: TbBrandAdobeIndesign, color: '#FF3366' },
+  'Premiere Pro': { Icon: TbBrandAdobePremiere, color: '#9999FF' },
 };
 
 /** 'Next.js 15' and 'Tailwind CSS 4' should find their unversioned entry */

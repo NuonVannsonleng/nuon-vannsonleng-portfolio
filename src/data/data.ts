@@ -157,9 +157,34 @@ export const timelineEntries: TimelineEntry[] = [
  * root, e.g. a file at `public/clipflow.png` is `imageUrl: '/clipflow.png'`.
  * A card without an imageUrl falls back to a "Preview coming soon"
  * placeholder.
+ *
+ * `category` decides which filter (Web / App / Poster) a project appears
+ * under. A filter with nothing in it shows a "coming soon" panel.
+ *
+ * Adding a mobile app — use a portrait phone screenshot (about 9:19):
+ *   {
+ *     category: 'app',
+ *     title: 'My App — Short Tagline',
+ *     description: 'What it does…',
+ *     stack: ['Flutter', 'Dart', 'Firebase'],
+ *     imageUrl: '/my-app.png',
+ *     downloadUrl: 'https://…',          // APK / Play Store / App Store (optional)
+ *     repoUrl: 'https://github.com/NuonVannsonleng/…',
+ *   },
+ *
+ * Adding a poster — any portrait image; the tile shows it at 4:5 and a
+ * click opens the full image:
+ *   {
+ *     category: 'poster',
+ *     title: 'Poster Name',
+ *     description: 'One or two lines about the brief or idea.',
+ *     stack: ['Photoshop', 'Illustrator'],
+ *     imageUrl: '/poster-name.jpg',
+ *   },
  */
 export const projects: Project[] = [
   {
+    category: 'web',
     title: 'Meh Rean — Study-Sharing Community',
     description:
       'A place for students to share lecture notes, slides, past papers, videos and photos, where every note carries its own discussion, ratings and a private chat with its author. On top sits a BacII study space: past papers by year, track and subject, timed mock exams, a daily question with a streak, a mistake notebook that brings wrong answers back for review, and a photo-to-solution helper. AI-drafted solutions and quizzes are labelled as checked or not yet checked, and demo questions are never passed off as official exam ones. Works in Khmer and English.',
@@ -171,6 +196,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/Meh-Rean',
   },
   {
+    category: 'web',
     title: 'RUPPER Connect — University Learning Portal',
     description:
       'A classroom management platform for RUPP with separate spaces for students and staff. Students get a dashboard, courses, assignments and quizzes, attendance, a gradebook and transcript, timetable and academic calendar, announcements and messaging; administrators get user management and course oversight on top. It also carries the unglamorous half — email and OAuth sign-in with password reset, role-guarded routes, global search, in-app document preview, avatar cropping and a light/dark theme.',
@@ -182,6 +208,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/RUPPER_Connect',
   },
   {
+    category: 'web',
     title: 'ClipFlow — Public Media Downloader',
     description:
       'Paste a link to a publicly accessible video and ClipFlow returns the formats that are genuinely available for it — MP4 and WEBM for video, MP3, M4A, WAV and OPUS for audio — across a dozen platforms. Downloads need no account, files are swept away on a timer, and anything behind DRM, a login, or a paywall is refused outright rather than worked around.',
@@ -193,6 +220,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/ClipFlow',
   },
   {
+    category: 'web',
     title: 'FileFlow Converter — Convert Anything',
     description:
       'A file conversion app for documents, images, audio, video and archives: upload a file, pick a target format, download the result. The format picker is generated from the server\'s conversion registry filtered by the engines actually installed, so every option on screen is one the backend can really perform — the UI never offers a dead end.',
@@ -204,6 +232,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/FileFlow-Converter',
   },
   {
+    category: 'web',
     title: 'RyzzQuizz — Live Quiz Game',
     description:
       'A real-time, Kahoot-style quiz game. The host opens a room and shows a join code, players join with a nickname, and everyone answers against a synced timer while scores update live. Client and server share one typed WebSocket event contract, so a changed payload is a compile error on both sides instead of a runtime surprise.',
@@ -215,6 +244,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/RyzzQuizz',
   },
   {
+    category: 'web',
     title: 'Still Here (For You)',
     description:
       'A quiet, cinematic single-page experience about waiting for someone: a monochrome moonlit palette, canvas rain and drifting stars, and sections for letters, memories, a diary, a mood tracker and a confession wall. What you write persists in local storage, and every animation stands down when the visitor prefers reduced motion.',
@@ -226,6 +256,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/Still-Here-For-You-',
   },
   {
+    category: 'web',
     title: 'Nike Store — Front-End Clone',
     description:
       'A study rebuild of the Nike storefront: the utility bar, navigation across New & Featured, Men, Women, Kids and Sale, a full-bleed campaign hero, product grids and a live cart counter. It is front-end only — everything runs on local mock data, with no backend, checkout or accounts behind it yet. Built with Vitest and Playwright accessibility checks wired in from the start.',
@@ -237,6 +268,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/Nike-Clone',
   },
   {
+    category: 'web',
     title: 'Starbucks — Front-End Clone',
     description:
       'A study rebuild of the Starbucks homepage — menu, rewards and gift-card navigation, the split green campaign hero, and the store-finder and sign-in entry points. The page says so itself: no payment, account or live store data is involved. It is the interface only; the backend is still ahead.',
@@ -248,6 +280,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/Starbucks-Clone',
   },
   {
+    category: 'web',
     title: "McDonald's — Front-End Clone",
     description:
       "A study rebuild of the McDonald's homepage: menu, deals and rewards navigation, the Good Food Good Mood campaign hero, and the quick-action row for ordering, finding a restaurant, browsing the menu and catching deals. A demo project — no real orders, payments or offers, and no backend wired up yet.",
@@ -259,6 +292,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/NuonVannsonleng/McDonald-s-Clone',
   },
   {
+    category: 'web',
     title: 'Nexora — Premium Tech Storefront',
     description:
       'An original storefront rather than a clone: one shop covering laptops, phones, tablets, watches, audio, gaming and accessories, with product cards and pricing, search, a wishlist and a cart, routed across pages with React Router. The catalogue is local data for now — the backend and checkout are the next piece, and the build ships with unit and accessibility tests.',

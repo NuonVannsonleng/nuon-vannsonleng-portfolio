@@ -201,3 +201,438 @@
   border: 1px dashed var(--glass-border);
   border-radius: var(--radius-pill);
 }
+
+/* ========================================
+   Category filter — Web / App / Poster
+   ======================================== */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: -1.25rem auto 2.5rem;
+}
+
+.project-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem 0.55rem 1rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-base),
+    transform 0.2s ease-out;
+}
+
+.project-filter:hover {
+  color: var(--text-primary);
+  border-color: var(--glass-border-hover);
+}
+
+.project-filter:active {
+  transform: scale(0.96);
+}
+
+.project-filter.is-active {
+  color: var(--on-accent);
+  background: var(--gradient);
+  border-color: transparent;
+  box-shadow: 0 8px 20px var(--glow-indigo);
+}
+
+.project-filter-count {
+  min-width: 1.6rem;
+  padding: 1px 7px;
+  font-size: 0.72rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: rgba(var(--tint), 0.1);
+  border-radius: var(--radius-pill);
+  transition: inherit;
+}
+
+.project-filter.is-active .project-filter-count {
+  color: var(--on-accent);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Replays the showcase entrance each time the category changes */
+.project-filter-panel {
+  animation: showcase-panel-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* ========================================
+   App cards — screenshot inside a phone
+   ======================================== */
+.project-media.is-app {
+  position: relative;
+  /* Taller than the web frame so a portrait phone has room */
+  aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(var(--tint), 0.24), transparent 62%),
+    var(--placeholder-grad);
+}
+
+.phone-frame {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  /* Runs past the bottom edge, so the phone looks like it rises out of the card */
+  height: 112%;
+  aspect-ratio: 9 / 19.5;
+  padding: 6px;
+  background: #0b1420;
+  border-radius: 26px;
+  box-shadow:
+    0 18px 38px rgba(var(--ink), 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform: translateX(-50%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.phone-notch {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  left: 50%;
+  width: 36%;
+  height: 13px;
+  background: #0b1420;
+  border-radius: 0 0 10px 10px;
+  transform: translateX(-50%);
+}
+
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border-radius: 20px;
+}
+
+.phone-screen img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-card:hover .phone-frame {
+  transform: translateX(-50%) translateY(-5%);
+}
+
+.project-card:hover .phone-screen img {
+  transform: none;
+}
+
+.phone-screen .project-placeholder {
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+/* ========================================
+   Poster gallery
+   ======================================== */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.75rem;
+}
+
+.poster-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem;
+  transition:
+    transform 0.2s ease-out,
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.poster-card.tilt {
+  transform: perspective(2000px) rotateX(calc(var(--rx, 0deg) * 0.4)) rotateY(var(--ry, 0deg));
+}
+
+.poster-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow:
+    0 18px 44px rgba(var(--ink), 0.16),
+    0 0 30px var(--glow-indigo);
+}
+
+.poster-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  background: var(--placeholder-grad);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  cursor: zoom-in;
+  transform: translateZ(24px);
+}
+
+.poster-frame:disabled {
+  cursor: default;
+}
+
+.poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Darkens the bottom so the cue stays readable on any artwork */
+.poster-frame::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(6, 18, 31, 0.55));
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.poster-cue {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 6px 14px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base);
+}
+
+.poster-card:hover .poster-frame:not(:disabled) img,
+.poster-frame:focus-visible img {
+  transform: scale(1.05);
+}
+
+.poster-card:hover .poster-frame::after,
+.poster-frame:focus-visible::after,
+.poster-card:hover .poster-cue,
+.poster-frame:focus-visible .poster-cue {
+  opacity: 1;
+}
+
+.poster-card:hover .poster-cue,
+.poster-frame:focus-visible .poster-cue {
+  transform: translate(-50%, 0);
+}
+
+.poster-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 0.35rem 0.3rem;
+}
+
+.poster-body h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.poster-description {
+  font-size: 0.88rem;
+  margin-bottom: 0.9rem;
+}
+
+.project-stack.poster-tools {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   Empty category — "coming soon" panel
+   ======================================== */
+.project-empty {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 2.75rem 2rem 2.25rem;
+  text-align: center;
+  border-style: dashed;
+}
+
+.project-empty h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-empty p {
+  max-width: 440px;
+  margin: 0 auto 1.4rem;
+  font-size: 0.95rem;
+}
+
+.project-status.project-empty-pill {
+  margin-bottom: 0;
+}
+
+/* Three faint outlines of the cards that will live here */
+.project-empty-ghosts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 140px;
+  margin-bottom: 1.75rem;
+}
+
+.project-empty-ghosts span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--violet);
+  background:
+    linear-gradient(rgba(var(--tint), 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--tint), 0.07) 1px, transparent 1px),
+    var(--placeholder-grad);
+  background-size: 14px 14px, 14px 14px, 100% 100%;
+  border: 1px solid var(--glass-border);
+  animation: ghost-float 4s ease-in-out infinite;
+}
+
+.project-empty-ghosts span:nth-child(1),
+.project-empty-ghosts span:nth-child(3) {
+  opacity: 0.55;
+}
+
+.project-empty-ghosts span:nth-child(2) {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 10px 28px var(--glow-indigo);
+  animation-delay: -1.3s;
+}
+
+.project-empty-ghosts span:nth-child(3) {
+  animation-delay: -2.6s;
+}
+
+.project-empty-ghosts svg {
+  filter: drop-shadow(0 0 8px var(--glow-violet));
+}
+
+.is-web .project-empty-ghosts span {
+  width: 132px;
+  height: 64px;
+  border-radius: 10px;
+}
+
+.is-web .project-empty-ghosts span:nth-child(2) {
+  width: 160px;
+  height: 78px;
+}
+
+.is-app .project-empty-ghosts span {
+  width: 54px;
+  height: 108px;
+  border-radius: 14px;
+}
+
+.is-app .project-empty-ghosts span:nth-child(2) {
+  width: 64px;
+  height: 132px;
+  border-radius: 16px;
+}
+
+.is-poster .project-empty-ghosts span {
+  width: 80px;
+  height: 100px;
+  border-radius: 8px;
+}
+
+.is-poster .project-empty-ghosts span:nth-child(2) {
+  width: 100px;
+  height: 125px;
+}
+
+@keyframes ghost-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .project-filters {
+    margin-top: -1.5rem;
+  }
+
+  .project-filter {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.6rem 0.5rem 0.85rem;
+  }
+
+  .project-empty {
+    padding: 2.25rem 1.25rem 2rem;
+  }
+
+  .is-web .project-empty-ghosts span {
+    width: 84px;
+    height: 46px;
+  }
+
+  .is-web .project-empty-ghosts span:nth-child(2) {
+    width: 110px;
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-filter-panel,
+  .project-empty-ghosts span {
+    animation: none;
+  }
+
+  .poster-card.tilt {
+    transform: none;
+  }
+
+  .phone-frame,
+  .poster-frame img,
+  .poster-cue {
+    transition: none;
+  }
+}
+
+/* App and poster sets are usually small: keep cards a steady width and
+   centre them, rather than stretching two cards across the whole row */
+.project-grid.is-app-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 360px));
+  justify-content: center;
+}
+
+.poster-grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 290px));
+  justify-content: center;
+}
