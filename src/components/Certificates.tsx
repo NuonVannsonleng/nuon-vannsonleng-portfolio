@@ -31,7 +31,7 @@ function CertificateCard({
           type="button"
           className="certificate-photo"
           onClick={onOpen}
-          aria-label={`View the ${certificate.title} certificate full size`}
+          aria-label={`View ${certificate.title} full size`}
         >
           <img
             src={certificate.imageUrl}
@@ -45,7 +45,7 @@ function CertificateCard({
         </button>
       )}
       <span className="certificate-badge" aria-hidden="true">
-        <Icon name="award" size={26} />
+        <Icon name={certificate.icon ?? 'award'} size={26} />
       </span>
       <span className="certificate-date">{certificate.date}</span>
       <h3>{certificate.title}</h3>

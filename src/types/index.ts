@@ -105,6 +105,8 @@ export interface Certificate {
   issuer: string;
   date: string;
   description: string;
+  /** Badge icon on the card (defaults to 'award') */
+  icon?: IconName;
   /** Photo/scan of the certificate, served from `public/` */
   imageUrl?: string;
   imageAlt?: string;

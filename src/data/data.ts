@@ -515,6 +515,26 @@ export const projects: Project[] = [
 /* Certificate photos live in `public/` alongside the project thumbnails. */
 export const certificates: Certificate[] = [
   {
+    title: 'Friends-International Internship — Certificate of Appreciation',
+    issuer: 'Friends-International · Phnom Penh',
+    date: 'December 2026',
+    description:
+      'Certificate of appreciation for completing my Graphic Design Internship with Friends-International in Phnom Penh from 21 September to 21 December 2026. Over three months with the Communications and Design team, I produced print, digital, and multilingual campaign materials supporting programs for marginalized children, youth, and families. Signed by Executive Director Sebastien Marot.',
+    imageUrl: '/certificate-friends-international.jpg',
+    imageAlt: 'Certificate of appreciation from Friends-International for completing the internship',
+  },
+  {
+    title: 'Friends-International — Recommendation Letter',
+    issuer: 'David L. Merin · Design HQ Coordinator, Friends-International',
+    date: 'December 2026',
+    icon: 'file',
+    description:
+      'Letter of recommendation from David L. Merin, Design HQ Coordinator at Friends-International, covering my Graphic Design Internship from 21 September to 22 December 2026. The letter highlights my work across design thinking, campaign visuals, typography, vector and print production, and photography and video, as well as my technical versatility, responsiveness to feedback, and professionalism.',
+    imageUrl: '/recommendation-friends-international.jpg',
+    imageAlt:
+      'Recommendation letter for Vannsonleng Nuon from David L. Merin, Design HQ Coordinator at Friends-International',
+  },
+  {
     title: 'Learn HTML and CSS from Beginning to Advanced',
     issuer: 'Udemy · Marcus Menti and Zechariah Tech',
     date: 'April 2025',
